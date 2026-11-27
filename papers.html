@@ -17,12 +17,32 @@
   <meta name="theme-color" content="#d8f1ff">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css?v=20260916-1">
+  <!-- 수식은 초록의 <p> 안에 입력하세요. 문장 안: $...$ 또는 \(...\), 독립된 줄: $$...$$ 또는 \[...\]. -->
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: { '[+]': [['$', '$']] } },
+      startup: { typeset: false }
+    };
+    document.addEventListener('DOMContentLoaded', () => {
+      const mj = window.MathJax;
+      if (!mj.startup.promise) return;
+      mj.startup.promise.then(() => {
+        document.querySelectorAll('details.talk-abstract').forEach(details => {
+          const body = details.querySelector('.abstract-body');
+          if (!body) return;
+          const renderIfOpen = () => {
+            if (details.open) mj.typesetPromise([body]).catch(console.error);
+          };
+          details.addEventListener('toggle', renderIfOpen);
+          renderIfOpen();
+        });
+      }).catch(console.error);
+    });
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
   <style>
-    /* 링크 옆 배치만 조정. 초록의 디자인은 Talks와 같은 style.css 규칙 사용. */
-    .paper-actions { display: flow-root; margin-top: 12px; }
-    .paper-actions > .publinks { float: left; margin: 0 12px 4px 0; }
-    .paper-actions > .talk-abstract { margin: 0; }
-    .paper-actions .abstract-body { clear: both; }
+    .paper-meta a { text-decoration: underline; text-underline-offset: 2px; }
+    .abstract-body mjx-container[display="true"] { max-width: 100%; overflow-x: auto; }
   </style>
 </head>
 <body class="page-papers">
@@ -44,17 +64,12 @@
             <div class="publication-copy">
               <h2 class="pubtitle"><a href="https://arxiv.org/abs/2610.17669">Large deviation principle for determinantal point processes on Stein manifolds</a></h2>
               <p class="paper-meta">arXiv · 2026</p>
-              <div class="paper-actions">
-                <div class="publinks">
-                  <a class="tag" href="https://arxiv.org/abs/2610.17669">arXiv <span aria-hidden="true">↗</span></a>
+              <details class="talk-abstract">
+                <summary><span class="when-closed">Read abstract</span><span class="when-open">Hide abstract</span><span class="detail-indicator" aria-hidden="true"></span></summary>
+                <div class="abstract-body">
+                  <p><!-- 논문 06: 여기에 초록 입력 --></p>
                 </div>
-                <details class="talk-abstract">
-                  <summary><span class="when-closed">Read abstract</span><span class="when-open">Hide abstract</span><span class="detail-indicator" aria-hidden="true"></span></summary>
-                  <div class="abstract-body">
-                    <p><!-- 논문 06: 여기에 초록 입력 --></p>
-                  </div>
-                </details>
-              </div>
+              </details>
             </div>
           </li>
 
@@ -63,17 +78,12 @@
             <div class="publication-copy">
               <h2 class="pubtitle"><a href="https://arxiv.org/abs/2608.19619">Moore–Read construction and explicit monodromies of Laughlin states on Riemann surfaces</a></h2>
               <p class="paper-meta">arXiv · 2026</p>
-              <div class="paper-actions">
-                <div class="publinks">
-                  <a class="tag" href="https://arxiv.org/abs/2608.19619">arXiv <span aria-hidden="true">↗</span></a>
+              <details class="talk-abstract">
+                <summary><span class="when-closed">Read abstract</span><span class="when-open">Hide abstract</span><span class="detail-indicator" aria-hidden="true"></span></summary>
+                <div class="abstract-body">
+                  <p><!-- 논문 05: 여기에 초록 입력 --></p>
                 </div>
-                <details class="talk-abstract">
-                  <summary><span class="when-closed">Read abstract</span><span class="when-open">Hide abstract</span><span class="detail-indicator" aria-hidden="true"></span></summary>
-                  <div class="abstract-body">
-                    <p><!-- 논문 05: 여기에 초록 입력 --></p>
-                  </div>
-                </details>
-              </div>
+              </details>
             </div>
           </li>
 
@@ -81,19 +91,13 @@
             <span class="paper-number" aria-hidden="true">04</span>
             <div class="publication-copy">
               <h2 class="pubtitle"><a href="https://arxiv.org/abs/2510.25456">Asymptotic expansion of the variation of the Quillen metric and its moment map interpretation</a></h2>
-              <p class="paper-meta">To appear in Journal of Symplectic Geometry · 2027</p>
-              <div class="paper-actions">
-                <div class="publinks">
-                  <a class="tag" href="https://arxiv.org/abs/2510.25456">arXiv <span aria-hidden="true">↗</span></a>
-                  <a class="tag" href="https://intlpress.com/journals/journalList?p=1&amp;id=1804416065949724674">Journal <span aria-hidden="true">↗</span></a>
+              <p class="paper-meta">To appear in <a href="https://intlpress.com/journals/journalList?p=1&amp;id=1804416065949724674">Journal of Symplectic Geometry</a> · 2027</p>
+              <details class="talk-abstract">
+                <summary><span class="when-closed">Read abstract</span><span class="when-open">Hide abstract</span><span class="detail-indicator" aria-hidden="true"></span></summary>
+                <div class="abstract-body">
+                  <p><!-- 논문 04: 여기에 초록 입력 --></p>
                 </div>
-                <details class="talk-abstract">
-                  <summary><span class="when-closed">Read abstract</span><span class="when-open">Hide abstract</span><span class="detail-indicator" aria-hidden="true"></span></summary>
-                  <div class="abstract-body">
-                    <p><!-- 논문 04: 여기에 초록 입력 --></p>
-                  </div>
-                </details>
-              </div>
+              </details>
             </div>
           </li>
 
@@ -101,38 +105,27 @@
             <span class="paper-number" aria-hidden="true">03</span>
             <div class="publication-copy">
               <h2 class="pubtitle"><a href="https://arxiv.org/abs/2503.01524">Partition functions of determinantal point processes on polarized Kähler manifolds</a></h2>
-              <p class="paper-meta">Journal of Geometry and Physics · 2026</p>
-              <div class="paper-actions">
-                <div class="publinks">
-                  <a class="tag" href="https://arxiv.org/abs/2503.01524">arXiv <span aria-hidden="true">↗</span></a>
-                  <a class="tag" href="https://doi.org/10.1016/j.geomphys.2025.105744">Journal <span aria-hidden="true">↗</span></a>
+              <p class="paper-meta"><a href="https://doi.org/10.1016/j.geomphys.2025.105744">Journal of Geometry and Physics</a> · 2026</p>
+              <details class="talk-abstract">
+                <summary><span class="when-closed">Read abstract</span><span class="when-open">Hide abstract</span><span class="detail-indicator" aria-hidden="true"></span></summary>
+                <div class="abstract-body">
+                  <p><!-- 논문 03: 여기에 초록 입력 --></p>
                 </div>
-                <details class="talk-abstract">
-                  <summary><span class="when-closed">Read abstract</span><span class="when-open">Hide abstract</span><span class="detail-indicator" aria-hidden="true"></span></summary>
-                  <div class="abstract-body">
-                    <p><!-- 논문 03: 여기에 초록 입력 --></p>
-                  </div>
-                </details>
-              </div>
+              </details>
             </div>
           </li>
 
           <li class="publication">
             <span class="paper-number" aria-hidden="true">02</span>
             <div class="publication-copy">
-              <h2 class="pubtitle"><a href="https://link.springer.com/article/10.1007/s11785-025-01821-4">Limiting behavior of determinantal point processes associated with weighted Bergman kernels</a></h2>
-              <p class="paper-meta">Complex Analysis and Operator Theory · 2025</p>
-              <div class="paper-actions">
-                <div class="publinks">
-                  <a class="tag" href="https://link.springer.com/article/10.1007/s11785-025-01821-4">Journal <span aria-hidden="true">↗</span></a>
+              <h2 class="pubtitle"><a href="https://arxiv.org/abs/2404.14793">Limiting behavior of determinantal point processes associated with weighted Bergman kernels</a></h2>
+              <p class="paper-meta"><a href="https://link.springer.com/article/10.1007/s11785-025-01821-4">Complex Analysis and Operator Theory</a> · 2025</p>
+              <details class="talk-abstract">
+                <summary><span class="when-closed">Read abstract</span><span class="when-open">Hide abstract</span><span class="detail-indicator" aria-hidden="true"></span></summary>
+                <div class="abstract-body">
+                  <p><!-- 논문 02: 여기에 초록 입력 --></p>
                 </div>
-                <details class="talk-abstract">
-                  <summary><span class="when-closed">Read abstract</span><span class="when-open">Hide abstract</span><span class="detail-indicator" aria-hidden="true"></span></summary>
-                  <div class="abstract-body">
-                    <p><!-- 논문 02: 여기에 초록 입력 --></p>
-                  </div>
-                </details>
-              </div>
+              </details>
             </div>
           </li>
 
@@ -141,17 +134,12 @@
             <div class="publication-copy">
               <h2 class="pubtitle"><a href="https://arxiv.org/abs/2402.11833">Approximation of plurisubharmonic functions by logarithms of Gaussian analytic functions</a></h2>
               <p class="paper-meta">arXiv · 2024</p>
-              <div class="paper-actions">
-                <div class="publinks">
-                  <a class="tag" href="https://arxiv.org/abs/2402.11833">arXiv <span aria-hidden="true">↗</span></a>
+              <details class="talk-abstract">
+                <summary><span class="when-closed">Read abstract</span><span class="when-open">Hide abstract</span><span class="detail-indicator" aria-hidden="true"></span></summary>
+                <div class="abstract-body">
+                  <p><!-- 논문 01: 여기에 초록 입력 --></p>
                 </div>
-                <details class="talk-abstract">
-                  <summary><span class="when-closed">Read abstract</span><span class="when-open">Hide abstract</span><span class="detail-indicator" aria-hidden="true"></span></summary>
-                  <div class="abstract-body">
-                    <p><!-- 논문 01: 여기에 초록 입력 --></p>
-                  </div>
-                </details>
-              </div>
+              </details>
             </div>
           </li>
         </ol>
